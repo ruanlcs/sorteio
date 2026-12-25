@@ -38,7 +38,7 @@
     .container {
       background: var(--card-bg);
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 32px 24px;
@@ -56,7 +56,7 @@
     p.subtitle {
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     /* Input Group */
@@ -66,39 +66,18 @@
       margin-bottom: 16px;
     }
 
-    input[type="text"], select {
-      padding: 12px 14px;
-      border: 2px solid #e9ecef;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-      background: #fff;
-    }
-
     input[type="text"] {
       flex: 1;
+      padding: 12px 16px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus, select:focus {
+    input[type="text"]:focus {
       border-color: var(--primary);
-    }
-
-    .field-group {
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .field-group select {
-      width: 100%;
     }
 
     button {
@@ -130,7 +109,7 @@
       width: 100%;
       padding: 14px;
       font-size: 1rem;
-      margin-top: 8px;
+      margin-top: 16px;
     }
 
     .btn-secondary:hover {
@@ -146,23 +125,10 @@
       width: 100%;
     }
 
-    .btn-small {
-      background: var(--secondary);
-      color: white;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .btn-small.copied {
-      background: #198754;
-    }
-
     /* Lists */
     .participant-list {
       list-style: none;
-      max-height: 200px;
+      max-height: 220px;
       overflow-y: auto;
       margin-bottom: 16px;
       text-align: left;
@@ -177,7 +143,6 @@
       border-radius: 8px;
       margin-bottom: 8px;
       font-weight: 500;
-      gap: 8px;
     }
 
     .btn-remove {
@@ -188,8 +153,8 @@
       font-size: 0.85rem;
     }
 
-    /* Notices */
-    .notice-box {
+    /* Aviso de trava */
+    .lock-notice {
       background: #f3e8ff;
       color: var(--secondary);
       font-size: 0.85rem;
@@ -197,20 +162,6 @@
       border-radius: 10px;
       margin-bottom: 14px;
       font-weight: 500;
-    }
-
-    .countdown-box {
-      background: #fff0f5;
-      color: var(--primary);
-    }
-
-    .expired-box {
-      background: #ffe5e5;
-      color: #c92a2a;
-      padding: 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      margin: 16px 0;
     }
 
     /* Participant Cards Grid */
@@ -239,12 +190,14 @@
       transform: translateY(-2px);
     }
 
+    /* Estilo do próprio nome já revelado */
     .name-card.revealed {
       border-color: var(--primary);
       background: #fff0f5;
       color: var(--primary);
     }
 
+    /* Estilo dos demais nomes bloqueados */
     .name-card:disabled {
       opacity: 0.4;
       background: #e9ecef;
@@ -262,66 +215,16 @@
       padding: 16px;
       margin-top: 20px;
       display: none;
-      text-align: left;
-    }
-
-    .share-section-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--secondary);
-      margin-top: 14px;
-      margin-bottom: 6px;
     }
 
     .share-url {
       width: 100%;
       padding: 8px;
-      margin: 6px 0 8px;
-      font-size: 0.78rem;
+      margin: 10px 0;
+      font-size: 0.8rem;
       border: 1px solid #ccc;
       border-radius: 6px;
       color: #495057;
-    }
-
-    .individual-links-list {
-      list-style: none;
-      max-height: 190px;
-      overflow-y: auto;
-      margin-top: 6px;
-    }
-
-    .individual-link-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fff;
-      border: 1px solid #e9ecef;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: 0.88rem;
-      gap: 8px;
-    }
-
-    /* Individual Result Card */
-    .solo-card {
-      background: #fff0f5;
-      border: 2px dashed var(--primary);
-      border-radius: 14px;
-      padding: 24px 16px;
-      margin: 16px 0;
-    }
-
-    .drawn-name {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: #fff0f5;
-      padding: 18px;
-      border-radius: 12px;
-      margin: 14px 0;
-      border: 2px dashed var(--primary);
-      word-break: break-word;
     }
 
     /* Modal Reveal */
@@ -357,6 +260,18 @@
       to { transform: scale(1); opacity: 1; }
     }
 
+    .drawn-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #fff0f5;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+      border: 2px dashed var(--primary);
+      word-break: break-word;
+    }
+
     .badge {
       display: inline-block;
       font-size: 0.75rem;
@@ -379,7 +294,7 @@
     <div id="admin-view">
       <span class="badge">🛠️ Modo Administrador</span>
       <h1>Amigo Doce 🍬</h1>
-      <p class="subtitle">Adicione os nomes dos participantes para gerar os links do sorteio.</p>
+      <p class="subtitle">Adicione os nomes dos participantes para gerar o link oficial do sorteio.</p>
 
       <div class="input-group">
         <input type="text" id="name-input" placeholder="Digite um nome (ex: Pedro)" autocomplete="off">
@@ -388,45 +303,26 @@
 
       <ul id="participant-list" class="participant-list"></ul>
 
-      <div class="field-group">
-        <label for="expire-minutes">⏳ Validade dos links após gerar o sorteio:</label>
-        <select id="expire-minutes">
-          <option value="15">15 minutos</option>
-          <option value="30">30 minutos</option>
-          <option value="60" selected>1 hora</option>
-          <option value="360">6 horas</option>
-          <option value="1440">24 horas</option>
-        </select>
-      </div>
-
       <button class="btn-secondary" onclick="generateDraw()">
-        🎲 Sortear e Gerar Links
+        🎲 Sortear e Gerar Link
       </button>
 
       <div id="share-box" class="share-box">
-        <p style="font-weight: 700; color: var(--secondary); text-align: center;">🎉 Sorteio pronto!</p>
-
-        <div class="share-section-title">Opção 1: Links individuais (mais seguro)</div>
-        <p style="font-size: 0.78rem; color: var(--text-muted);">
-          Envie no privado de cada pessoa. Mesmo em guia anônima, ela só vê quem ela tirou.
-        </p>
-        <ul id="individual-links-list" class="individual-links-list"></ul>
-
-        <div class="share-section-title">Opção 2: Link geral (para o grupo)</div>
-        <p style="font-size: 0.78rem; color: var(--text-muted);">
-          Todos os nomes ficam visíveis, com trava no navegador e temporizador.
+        <p style="font-weight: 600; color: var(--secondary);">🎉 Sorteio pronto e salvo!</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+          Copie o link abaixo e envie no grupo do WhatsApp:
         </p>
         <input type="text" id="share-url" class="share-url" readonly>
-        <button class="btn-primary" style="width: 100%; margin-bottom: 6px;" onclick="copyGroupLink(this)">
-          📋 Copiar Link Geral
+        <button class="btn-primary" style="width: 100%; margin-bottom: 8px;" onclick="copyLink()">
+          📋 Copiar Link
         </button>
         <button class="btn-outline" onclick="openParticipantViewFromAdmin()">
-          👀 Testar Link Geral
+          👀 Abrir como Participante
         </button>
       </div>
     </div>
 
-    <!-- TELA 2: ÁREA DOS PARTICIPANTES (LINK GERAL) -->
+    <!-- TELA 2: ÁREA DOS PARTICIPANTES -->
     <div id="participant-view" class="hidden">
       <span class="badge">🔒 Sorteio Oficial</span>
       <h1>Amigo Doce 🍬</h1>
@@ -434,11 +330,7 @@
         Clique no <strong>seu nome</strong> abaixo para descobrir quem você tirou!
       </p>
 
-      <div id="countdown-banner" class="notice-box countdown-box hidden"></div>
-      <div id="lock-notice" class="notice-box hidden"></div>
-      <div id="expired-group-box" class="expired-box hidden">
-        ⛔ Este link expirou! Não é mais possível consultar os nomes.
-      </div>
+      <div id="lock-notice" class="lock-notice hidden"></div>
 
       <div id="names-grid" class="names-grid"></div>
 
@@ -446,40 +338,9 @@
         Criar um novo sorteio
       </button>
     </div>
-
-    <!-- TELA 3: ÁREA INDIVIDUAL (LINK EXCLUSIVO) -->
-    <div id="solo-view" class="hidden">
-      <span class="badge">🔐 Convite Individual</span>
-      <h1 id="solo-title">Olá! 🍬</h1>
-      <p class="subtitle" id="solo-subtitle">Toque no botão abaixo para revelar quem você tirou.</p>
-
-      <div id="solo-countdown" class="notice-box countdown-box hidden"></div>
-
-      <div id="solo-expired-box" class="expired-box hidden">
-        ⛔ Este link expirou! Peça um novo ao organizador.
-      </div>
-
-      <div id="solo-action-area">
-        <button class="btn-primary" style="width: 100%; padding: 14px;" onclick="revealSolo()">
-          🎁 Revelar meu Amigo Doce
-        </button>
-      </div>
-
-      <div id="solo-result-area" class="hidden">
-        <p style="font-size: 0.9rem; color: var(--text-muted);">Seu Amigo Doce é:</p>
-        <div class="drawn-name" id="solo-drawn-name">---</div>
-        <p style="font-size: 0.85rem; color: var(--text-muted);">
-          🤫 Não conte para ninguém! Tire um print se precisar.
-        </p>
-      </div>
-
-      <button class="btn-outline" style="margin-top: 24px;" onclick="resetToAdmin()">
-        Criar um novo sorteio
-      </button>
-    </div>
   </div>
 
-  <!-- MODAL DE CONFIRMAÇÃO E REVELAÇÃO (LINK GERAL) -->
+  <!-- MODAL DE CONFIRMAÇÃO E REVELAÇÃO -->
   <div id="modal-overlay" class="modal-overlay">
     <div class="modal" id="modal-confirm">
       <h2 id="confirm-title">Você é...</h2>
@@ -507,12 +368,9 @@
   <script>
     // Estado da aplicação
     let participants = [];
-    let drawPairs = {};
+    let drawPairs = {}; // { "QuemTirou": "QuemFoiTirado" }
     let currentDrawHash = '';
     let selectedPerson = null;
-    let expiresAt = null;
-    let countdownInterval = null;
-    let soloData = null;
 
     // Utilitários UTF-8 seguros para Base64
     function encodeData(obj) {
@@ -539,6 +397,7 @@
       }
     }
 
+    // Chave única por sorteio para salvar quem este navegador já revelou
     function getLockKey() {
       return `amigo_doce_locked_${currentDrawHash.slice(0, 24)}`;
     }
@@ -553,14 +412,6 @@
       localStorage.setItem(getLockKey(), name);
     }
 
-    function formatRemaining(ms) {
-      const totalSec = Math.floor(ms / 1000);
-      const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-      const secs = String(totalSec % 60).padStart(2, '0');
-      return `${hrs}:${mins}:${secs}`;
-    }
-
     // Inicialização
     window.addEventListener('DOMContentLoaded', () => {
       checkUrlHash();
@@ -571,64 +422,29 @@
 
     function checkUrlHash() {
       const hash = window.location.hash;
-
-      // Link individual: #meu=<base64>
-      if (hash && hash.startsWith('#meu=')) {
-        const encoded = hash.replace('#meu=', '');
-        const decoded = decodeData(encoded);
-        if (decoded && decoded.from && decoded.to) {
-          soloData = decoded;
-          expiresAt = decoded.exp || null;
-          showSoloView();
-          return;
-        }
-      }
-
-      // Link geral: #dados=<base64>
       if (hash && hash.startsWith('#dados=')) {
         const encoded = hash.replace('#dados=', '');
         const decoded = decodeData(encoded);
-        if (decoded && decoded.pairs && Object.keys(decoded.pairs).length >= 2) {
-          drawPairs = decoded.pairs;
-          expiresAt = decoded.exp || null;
+        if (decoded && typeof decoded === 'object' && Object.keys(decoded).length >= 2) {
+          drawPairs = decoded;
           currentDrawHash = encoded;
           showParticipantView();
           return;
         }
       }
-
       showAdminView();
     }
 
-    function hideAllViews() {
-      document.getElementById('admin-view').classList.add('hidden');
-      document.getElementById('participant-view').classList.add('hidden');
-      document.getElementById('solo-view').classList.add('hidden');
-      if (countdownInterval) clearInterval(countdownInterval);
-    }
-
     function showAdminView() {
-      hideAllViews();
       document.getElementById('admin-view').classList.remove('hidden');
+      document.getElementById('participant-view').classList.add('hidden');
       renderAdminList();
     }
 
     function showParticipantView() {
-      hideAllViews();
+      document.getElementById('admin-view').classList.add('hidden');
       document.getElementById('participant-view').classList.remove('hidden');
       renderParticipantGrid();
-      startGroupCountdown();
-    }
-
-    function showSoloView() {
-      hideAllViews();
-      document.getElementById('solo-view').classList.remove('hidden');
-      document.getElementById('solo-title').textContent = `Olá, ${soloData.from}! 🍬`;
-      document.getElementById('solo-action-area').classList.remove('hidden');
-      document.getElementById('solo-result-area').classList.add('hidden');
-      document.getElementById('solo-expired-box').classList.add('hidden');
-      document.getElementById('solo-subtitle').textContent = 'Toque no botão abaixo para revelar quem você tirou.';
-      startSoloCountdown();
     }
 
     // Funções do Admin
@@ -669,6 +485,7 @@
       });
     }
 
+    // Algoritmo de Embaralhamento (Derangement: ninguém tira a si mesmo)
     function generateDraw() {
       if (participants.length < 2) {
         alert('Adicione pelo menos 2 pessoas para realizar o sorteio!');
@@ -692,82 +509,24 @@
         drawPairs[person] = receivers[i];
       });
 
-      const minutes = parseInt(document.getElementById('expire-minutes').value, 10);
-      expiresAt = Date.now() + minutes * 60 * 1000;
-
+      const encoded = encodeData(drawPairs);
       const baseUrl = window.location.href.split('#')[0];
+      const fullUrl = `${baseUrl}#dados=${encoded}`;
 
-      // 1. Link geral
-      const groupPayload = { pairs: drawPairs, exp: expiresAt };
-      const groupEncoded = encodeData(groupPayload);
-      const groupUrl = `${baseUrl}#dados=${groupEncoded}`;
-      document.getElementById('share-url').value = groupUrl;
-
-      // 2. Links individuais
-      const listEl = document.getElementById('individual-links-list');
-      listEl.innerHTML = '';
-      const sortedNames = Object.keys(drawPairs).sort((a, b) => a.localeCompare(b));
-
-      sortedNames.forEach(person => {
-        const soloPayload = { from: person, to: drawPairs[person], exp: expiresAt };
-        const soloUrl = `${baseUrl}#meu=${encodeData(soloPayload)}`;
-
-        const li = document.createElement('li');
-        li.className = 'individual-link-item';
-
-        const span = document.createElement('span');
-        span.textContent = person;
-        span.style.fontWeight = '600';
-
-        const btn = document.createElement('button');
-        btn.className = 'btn-small';
-        btn.textContent = 'Copiar link';
-        btn.onclick = () => copyText(soloUrl, btn, 'Copiado ✓');
-
-        li.appendChild(span);
-        li.appendChild(btn);
-        listEl.appendChild(li);
-      });
-
+      document.getElementById('share-url').value = fullUrl;
       document.getElementById('share-box').style.display = 'block';
     }
 
-    function copyText(text, btn, feedbackText) {
-      const done = () => {
-        if (btn) {
-          const original = btn.textContent;
-          btn.textContent = feedbackText;
-          btn.classList.add('copied');
-          setTimeout(() => {
-            btn.textContent = original;
-            btn.classList.remove('copied');
-          }, 1800);
-        }
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => {
-          fallbackCopy(text);
-          done();
-        });
-      } else {
-        fallbackCopy(text);
-        done();
-      }
-    }
-
-    function fallbackCopy(text) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-    }
-
-    function copyGroupLink(btn) {
+    function copyLink() {
       const urlInput = document.getElementById('share-url');
-      copyText(urlInput.value, btn, '✅ Link Geral Copiado!');
+      urlInput.select();
+      urlInput.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(urlInput.value).then(() => {
+        alert('Link copiado! Agora é só colar no grupo.');
+      }).catch(() => {
+        document.execCommand('copy');
+        alert('Link copiado!');
+      });
     }
 
     function openParticipantViewFromAdmin() {
@@ -784,109 +543,25 @@
         participants = [];
         drawPairs = {};
         currentDrawHash = '';
-        expiresAt = null;
-        soloData = null;
         showAdminView();
       }
     }
 
-    // Temporizador - Link Geral
-    function startGroupCountdown() {
-      const banner = document.getElementById('countdown-banner');
-      const grid = document.getElementById('names-grid');
-      const subtitle = document.getElementById('participant-subtitle');
-      const notice = document.getElementById('lock-notice');
-      const expiredBox = document.getElementById('expired-group-box');
-
-      if (!expiresAt) {
-        banner.classList.add('hidden');
-        expiredBox.classList.add('hidden');
-        return;
-      }
-
-      const update = () => {
-        const remaining = expiresAt - Date.now();
-        if (remaining <= 0) {
-          clearInterval(countdownInterval);
-          banner.classList.add('hidden');
-          expiredBox.classList.remove('hidden');
-          grid.innerHTML = '';
-          subtitle.textContent = 'O prazo para visualizar este sorteio terminou.';
-          notice.classList.add('hidden');
-          closeModal();
-          return;
-        }
-        expiredBox.classList.add('hidden');
-        banner.classList.remove('hidden');
-        banner.innerHTML = `⏳ Este link expira em: <strong>${formatRemaining(remaining)}</strong>`;
-      };
-
-      update();
-      countdownInterval = setInterval(update, 1000);
-    }
-
-    // Temporizador - Link Individual
-    function startSoloCountdown() {
-      const banner = document.getElementById('solo-countdown');
-      const actionArea = document.getElementById('solo-action-area');
-      const resultArea = document.getElementById('solo-result-area');
-      const expiredBox = document.getElementById('solo-expired-box');
-      const subtitle = document.getElementById('solo-subtitle');
-
-      if (!expiresAt) {
-        banner.classList.add('hidden');
-        return;
-      }
-
-      const update = () => {
-        const remaining = expiresAt - Date.now();
-        if (remaining <= 0) {
-          clearInterval(countdownInterval);
-          banner.classList.add('hidden');
-          actionArea.classList.add('hidden');
-          resultArea.classList.add('hidden');
-          expiredBox.classList.remove('hidden');
-          subtitle.textContent = 'O prazo para visualizar este convite terminou.';
-          return;
-        }
-        banner.classList.remove('hidden');
-        banner.innerHTML = `⏳ Este link expira em: <strong>${formatRemaining(remaining)}</strong>`;
-      };
-
-      update();
-      countdownInterval = setInterval(update, 1000);
-    }
-
-    function revealSolo() {
-      if (!soloData) return;
-      if (expiresAt && Date.now() >= expiresAt) {
-        startSoloCountdown();
-        return;
-      }
-      document.getElementById('solo-drawn-name').textContent = soloData.to;
-      document.getElementById('solo-action-area').classList.add('hidden');
-      document.getElementById('solo-result-area').classList.remove('hidden');
-    }
-
-    // Funções dos Participantes (Link Geral)
+    // Funções dos Participantes (com trava de nome único)
     function renderParticipantGrid() {
       const grid = document.getElementById('names-grid');
       const notice = document.getElementById('lock-notice');
       const subtitle = document.getElementById('participant-subtitle');
       grid.innerHTML = '';
 
-      if (expiresAt && Date.now() >= expiresAt) {
-        return;
-      }
-
       const lockedPerson = getLockedPerson();
 
       if (lockedPerson && drawPairs[lockedPerson]) {
-        subtitle.innerHTML = 'Você já realizou a sua consulta neste aparelho.';
-        notice.innerHTML = `🔒 Travado em <strong>${escapeHtml(lockedPerson)}</strong>. Clique no seu nome para rever.`;
+        subtitle.innerHTML = `Você já realizou a sua consulta neste aparelho.`;
+        notice.innerHTML = `🔒 Travado em <strong>${escapeHtml(lockedPerson)}</strong>. Clique no seu nome se quiser ver novamente.`;
         notice.classList.remove('hidden');
       } else {
-        subtitle.innerHTML = 'Clique no <strong>seu nome</strong> abaixo para descobrir quem você tirou!';
+        subtitle.innerHTML = `Clique no <strong>seu nome</strong> abaixo para descobrir quem você tirou!`;
         notice.classList.add('hidden');
       }
 
@@ -915,7 +590,6 @@
     }
 
     function openConfirmModal(name) {
-      if (expiresAt && Date.now() >= expiresAt) return;
       const lockedPerson = getLockedPerson();
       if (lockedPerson && lockedPerson !== name) return;
 
@@ -927,9 +601,9 @@
     }
 
     function showResultModalDirect(name) {
-      if (expiresAt && Date.now() >= expiresAt) return;
       selectedPerson = name;
-      document.getElementById('drawn-name').textContent = drawPairs[name];
+      const secret = drawPairs[name];
+      document.getElementById('drawn-name').textContent = secret;
       document.getElementById('modal-confirm').classList.add('hidden');
       document.getElementById('modal-result').classList.remove('hidden');
       document.getElementById('modal-overlay').classList.add('active');
@@ -937,15 +611,14 @@
 
     function revealSecret() {
       if (!selectedPerson) return;
-      if (expiresAt && Date.now() >= expiresAt) {
-        closeModal();
-        return;
-      }
 
       setLockedPerson(selectedPerson);
-      document.getElementById('drawn-name').textContent = drawPairs[selectedPerson];
+
+      const secret = drawPairs[selectedPerson];
+      document.getElementById('drawn-name').textContent = secret;
       document.getElementById('modal-confirm').classList.add('hidden');
       document.getElementById('modal-result').classList.remove('hidden');
+
       renderParticipantGrid();
     }
 
