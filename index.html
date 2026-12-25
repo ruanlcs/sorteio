@@ -89,7 +89,7 @@
       transition: transform 0.1s, background-color 0.2s, opacity 0.2s;
     }
 
-    button:active {
+    button:active:not(:disabled) {
       transform: scale(0.97);
     }
 
@@ -153,6 +153,17 @@
       font-size: 0.85rem;
     }
 
+    /* Aviso de trava */
+    .lock-notice {
+      background: #f3e8ff;
+      color: var(--secondary);
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
     /* Participant Cards Grid */
     .names-grid {
       display: grid;
@@ -169,19 +180,31 @@
       font-weight: 600;
       color: var(--text);
       transition: all 0.2s;
+      word-break: break-word;
     }
 
-    .name-card:hover {
+    .name-card:hover:not(:disabled) {
       border-color: var(--primary);
       background: #fff0f5;
       color: var(--primary);
       transform: translateY(-2px);
     }
 
+    /* Estilo do próprio nome já revelado */
     .name-card.revealed {
-      opacity: 0.55;
+      border-color: var(--primary);
+      background: #fff0f5;
+      color: var(--primary);
+    }
+
+    /* Estilo dos demais nomes bloqueados */
+    .name-card:disabled {
+      opacity: 0.4;
       background: #e9ecef;
       border-color: #dee2e6;
+      color: #6c757d;
+      cursor: not-allowed;
+      transform: none;
     }
 
     /* Share Box */
@@ -303,7 +326,11 @@
     <div id="participant-view" class="hidden">
       <span class="badge">🔒 Sorteio Oficial</span>
       <h1>Amigo Doce 🍬</h1>
-      <p class="subtitle">Clique no <strong>seu nome</strong> abaixo para descobrir quem você tirou!</p>
+      <p class="subtitle" id="participant-subtitle">
+        Clique no <strong>seu nome</strong> abaixo para descobrir quem você tirou!
+      </p>
+
+      <div id="lock-notice" class="lock-notice hidden"></div>
 
       <div id="names-grid" class="names-grid"></div>
 
@@ -318,10 +345,10 @@
     <div class="modal" id="modal-confirm">
       <h2 id="confirm-title">Você é...</h2>
       <p style="color: var(--text-muted); margin: 12px 0 20px; font-size: 0.95rem;">
-        Certifique-se de que ninguém está olhando a sua tela antes de revelar!
+        Atenção: depois de confirmar, <strong>você não poderá ver o nome de outra pessoa</strong> neste aparelho.
       </p>
       <button class="btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="revealSecret()">
-        🎁 Revelar meu Amigo Doce
+        🎁 Sim, revelar meu Amigo Doce
       </button>
       <button class="btn-outline" onclick="closeModal()">Cancelar</button>
     </div>
@@ -342,9 +369,10 @@
     // Estado da aplicação
     let participants = [];
     let drawPairs = {}; // { "QuemTirou": "QuemFoiTirado" }
+    let currentDrawHash = '';
     let selectedPerson = null;
 
-    // Utilitários UTF-8 seguros para Base64 (suporta acentos e emojis)
+    // Utilitários UTF-8 seguros para Base64
     function encodeData(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
@@ -369,7 +397,22 @@
       }
     }
 
-    // Inicialização: verifica se existe um sorteio no hash da URL
+    // Chave única por sorteio para salvar quem este navegador já revelou
+    function getLockKey() {
+      return `amigo_doce_locked_${currentDrawHash.slice(0, 24)}`;
+    }
+
+    function getLockedPerson() {
+      if (!currentDrawHash) return null;
+      return localStorage.getItem(getLockKey());
+    }
+
+    function setLockedPerson(name) {
+      if (!currentDrawHash) return;
+      localStorage.setItem(getLockKey(), name);
+    }
+
+    // Inicialização
     window.addEventListener('DOMContentLoaded', () => {
       checkUrlHash();
       document.getElementById('name-input').addEventListener('keypress', (e) => {
@@ -384,6 +427,7 @@
         const decoded = decodeData(encoded);
         if (decoded && typeof decoded === 'object' && Object.keys(decoded).length >= 2) {
           drawPairs = decoded;
+          currentDrawHash = encoded;
           showParticipantView();
           return;
         }
@@ -452,7 +496,6 @@
       let receivers = [...participants];
       let valid = false;
 
-      // Embaralha até garantir que ninguém tirou a si mesmo
       while (!valid) {
         for (let i = receivers.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -488,7 +531,9 @@
 
     function openParticipantViewFromAdmin() {
       const fullUrl = document.getElementById('share-url').value;
-      window.location.hash = fullUrl.split('#')[1];
+      const hashPart = fullUrl.split('#')[1];
+      window.location.hash = hashPart;
+      currentDrawHash = hashPart.replace('dados=', '');
       showParticipantView();
     }
 
@@ -497,32 +542,58 @@
         window.location.hash = '';
         participants = [];
         drawPairs = {};
+        currentDrawHash = '';
         showAdminView();
       }
     }
 
-    // Funções dos Participantes
+    // Funções dos Participantes (com trava de nome único)
     function renderParticipantGrid() {
       const grid = document.getElementById('names-grid');
+      const notice = document.getElementById('lock-notice');
+      const subtitle = document.getElementById('participant-subtitle');
       grid.innerHTML = '';
 
-      // Ordena alfabeticamente para facilitar encontrar o próprio nome
+      const lockedPerson = getLockedPerson();
+
+      if (lockedPerson && drawPairs[lockedPerson]) {
+        subtitle.innerHTML = `Você já realizou a sua consulta neste aparelho.`;
+        notice.innerHTML = `🔒 Travado em <strong>${escapeHtml(lockedPerson)}</strong>. Clique no seu nome se quiser ver novamente.`;
+        notice.classList.remove('hidden');
+      } else {
+        subtitle.innerHTML = `Clique no <strong>seu nome</strong> abaixo para descobrir quem você tirou!`;
+        notice.classList.add('hidden');
+      }
+
       const sortedNames = Object.keys(drawPairs).sort((a, b) => a.localeCompare(b));
 
       sortedNames.forEach(name => {
         const btn = document.createElement('button');
         btn.className = 'name-card';
-        const key = `amigo_doce_visto_${btoa(unescape(encodeURIComponent(name)))}`;
-        if (localStorage.getItem(key) === '1') {
-          btn.classList.add('revealed');
+
+        if (lockedPerson && drawPairs[lockedPerson]) {
+          if (name === lockedPerson) {
+            btn.classList.add('revealed');
+            btn.textContent = `✅ ${name}`;
+            btn.onclick = () => showResultModalDirect(name);
+          } else {
+            btn.disabled = true;
+            btn.textContent = `🔒 ${name}`;
+          }
+        } else {
+          btn.textContent = name;
+          btn.onclick = () => openConfirmModal(name);
         }
-        btn.textContent = name;
-        btn.onclick = () => openConfirmModal(name);
+
         grid.appendChild(btn);
       });
     }
 
     function openConfirmModal(name) {
+      // Segurança extra: impede abrir confirmação para outro nome se já estiver travado
+      const lockedPerson = getLockedPerson();
+      if (lockedPerson && lockedPerson !== name) return;
+
       selectedPerson = name;
       document.getElementById('confirm-title').textContent = `Você é ${name}?`;
       document.getElementById('modal-confirm').classList.remove('hidden');
@@ -530,16 +601,26 @@
       document.getElementById('modal-overlay').classList.add('active');
     }
 
+    function showResultModalDirect(name) {
+      selectedPerson = name;
+      const secret = drawPairs[name];
+      document.getElementById('drawn-name').textContent = secret;
+      document.getElementById('modal-confirm').classList.add('hidden');
+      document.getElementById('modal-result').classList.remove('hidden');
+      document.getElementById('modal-overlay').classList.add('active');
+    }
+
     function revealSecret() {
       if (!selectedPerson) return;
+
+      // Trava definitivamente neste navegador apenas no nome escolhido
+      setLockedPerson(selectedPerson);
+
       const secret = drawPairs[selectedPerson];
       document.getElementById('drawn-name').textContent = secret;
       document.getElementById('modal-confirm').classList.add('hidden');
       document.getElementById('modal-result').classList.remove('hidden');
 
-      // Marca visualmente neste aparelho que o nome já foi visto
-      const key = `amigo_doce_visto_${btoa(unescape(encodeURIComponent(selectedPerson)))}`;
-      localStorage.setItem(key, '1');
       renderParticipantGrid();
     }
 
